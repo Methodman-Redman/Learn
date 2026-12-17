@@ -1,0 +1,39 @@
+| ツール                                    | 更新・公開時期  | 対応する honeypot                                                                                      |
+| :------------------------------------- | :------- | :------------------------------------------------------------------------------------------------- |
+| `mziqudhd92/honeypot-auditor` (DTLLAH) | 2026年8月  | Cowrie,Dionaea,Conpot,Kippo。多プロトコルの CLI で,Shodan Honeyscore と能動プローブを組み合わせ,重み付きスコアで判定               |
+| `BismaHaroon/Honeypot-Detection-Suite` | 2026年1月  | Cowrie(SSH),Snare(HTTP),Dionaea(多プロトコル),Beelzebub                                                  |
+| `f0rw4rd/potsnitch`                    | 2025年12月 | Cowrie,Kippo,Dionaea など。プロトコルのフィンガープリント,挙動分析,シグネチャ照合で検出します。一覧では25種類以上に対応                           |
+| `ZupaPomidorowa/detect_honeypot`       | 2024年7月  | Cowrie,Kippo,Dionaea,Conpot,GSoC 2024 の Honeyscanner 改善プロジェクトの成果                                   |
+| `UnaPibaGeek/honeypots-detection`      | 2023年11月 | ADBHoney,Conpot,Cowrie,Dionaea(複数サービス),ElasticPot,Mailoney,Redis Honeypot,Snare など。Nuclei テンプレート形式 |
+
+## Scan Tools
+- `https://github.com/mziqudhd92/honeypot-auditor`
+- `https://github.com/BismaHaroon/Honeypot-Detection-Suite/tree/main`
+- `https://github.com/f0rw4rd/potsnitch`
+
+## Nuclei
+- `ADBHoney, Conpot, Cowrie, Dionaea (multiple services), ElasticPot, Mailoney, Redis Honeypot, Snare, among`
+```
+git clone https://github.com/UnaPibaGeek/honeypots-detection.git
+cd honeypots-detection/templates
+sudo nuclei -u {target_IP} -t ./{template_name}.yaml -debug-resp
+```
+- Original
+  - citrix-honeypot-detect.yaml
+  - dionaea-http-honeypot-detect.yaml
+  - elasticpot-honeypot-detect.yaml
+  - snare-honeypot-detect.yaml
+  - tpot-honeypot-detect.yaml
+- `nuclei -u https://target -tags honeypot -silent`
+## Honeypot
+#### New
+- `https://github.com/cowrie/cowrie`
+- `https://github.com/mushorg/conpot`(IOT)
+- `https://github.com/beelzebub-labs/beelzebub`(AI)
+  - `https://group.nec/jp/ja/solutions/cybersecurity/blog/250711`
+- `https://github.com/Offensive-Penetration-Security/tpotce`(大規模)
+- `https://github.com/NebuSec/ArtexPot`(Artex逆襲)
+#### Old
+- `https://github.com/dinotools/dionaea`
+- `https://github.com/desaster/kippo`(cowrie)
+- `https://github.com/mushorg/snare`(HTTP)
