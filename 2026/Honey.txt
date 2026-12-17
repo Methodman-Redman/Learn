@@ -33,7 +33,144 @@ sudo nuclei -u {target_IP} -t ./{template_name}.yaml -debug-resp
   - `https://group.nec/jp/ja/solutions/cybersecurity/blog/250711`
 - `https://github.com/Offensive-Penetration-Security/tpotce`(大規模)
 - `https://github.com/NebuSec/ArtexPot`(Artex逆襲)
+
+
+
 #### Old
 - `https://github.com/dinotools/dionaea`
 - `https://github.com/desaster/kippo`(cowrie)
+
+
+# URL
+- `https://github.com/cowrie/cowrie/`
+# Volume作成
+- `sudo docker volume create cowrie-etc`
+- `sudo docker volume create cowrie-var`
+```
+mythic@mythic:~$ sudo docker volume create cowrie-etc
+cowrie-etc
+mythic@mythic:~$ sudo docker volume create cowrie-var
+cowrie-var
+mythic@mythic:~$
+```
+# docker起動
+- `sudo docker run -d --name cowrie --restart unless-stopped -p 2222:2222 -v cowrie-etc:/cowrie/cowrie-git/etc -v cowrie-var:/cowrie/cowrie-git/var cowrie/cowrie:latest`
+```
+mythic@mythic:~$ sudo docker run -d --name cowrie --restart unless-stopped -p 2222:2222 -v cowrie-etc:/cowrie/cowrie-git/etc -v cowrie-var:/cowrie/cowrie-git/var cowrie/cowrie:latest
+Unable to find image 'cowrie/cowrie:latest' locally
+latest: Pulling from cowrie/cowrie
+ea6d51b441d8: Pulling fs layer 
+5d37401fbe31: Pulling fs layer 
+74eb32e2067b: Pulling fs layer 
+47022ed985f7: Pulling fs layer 
+72de13441b4e: Pulling fs layer 
+c172f21841df: Pulling fs layer 
+057280cdd6f4: Pulling fs layer 
+fc4330146a1c: Pulling fs layer 
+18d21762963e: Pulling fs layer 
+777e9d0975e4: Pulling fs layer 
+ddb8a3032222: Pulling fs layer 
+d6b1b89eccac: Pulling fs layer 
+694a6209151b: Pulling fs layer 
+2780920e5dbf: Pulling fs layer 
+7a3f4f24b65c: Pulling fs layer 
+7c12895b777b: Pulling fs layer 
+26cd05a2ae75: Pulling fs layer 
+3214acf345c0: Pulling fs layer 
+e01111d62b57: Pulling fs layer 
+52630fc75a18: Pulling fs layer 
+dd8f71470612: Pulling fs layer 
+dd64bf2dd177: Pulling fs layer 
+82a374cec662: Pulling fs layer 
+b839dfae01f6: Pulling fs layer 
+7102ad36cb24: Pulling fs layer 
+c3c9c2f21e6c: Pulling fs layer 
+d7fedf47a718: Pulling fs layer 
+ec1b04bf2eb2: Pulling fs layer 
+633f76c94415: Pulling fs layer 
+777e9d0975e4: Pull complete 
+cdd92a3f249a: Pull complete 
+345d82d2f3e7: Pull complete 
+21f974b59cb8: Pull complete 
+00918fc75174: Pull complete 
+92c9dfde1fda: Pull complete 
+129b9479d271: Pull complete 
+b0e9e0dabe77: Pull complete 
+776bc2862f13: Pull complete 
+bd8962e29291: Pull complete 
+208bf18bfcdc: Pull complete 
+dd0d9bfd3bee: Pull complete 
+7cc70dfd88cf: Pull complete 
+8224d91da70b: Pull complete 
+1a4be5562d92: Pull complete 
+eb67871efa33: Pull complete 
+bfbbbff6135e: Pull complete 
+6263361de83b: Pull complete 
+51ee0c14c606: Pull complete 
+87e53333e26d: Pull complete 
+bc64fcaa6b5c: Pull complete 
+08306c98b57f: Pull complete 
+4f4fb700ef54: Pull complete 
+44136fa355b3: Download complete 
+edbec88eee9d: Download complete 
+c4078dbcaa73: Download complete 
+Digest: sha256:115ed9b682dce64a112d6185dcd64c94969599e5b63f13c3e85927a9b2f0292f
+Status: Downloaded newer image for cowrie/cowrie:latest
+40298b814245141f22d5e37fe7f2129caa475a481935546af37492796e124511
+mythic@mythic:~$
+```
+# パスワード設定
+- `printf 'root:x:123456\n' > /tmp/userdb.txt`
+- `sudo docker cp /tmp/userdb.txt cowrie:/cowrie/cowrie-git/etc/userdb.txt`
+- `sudo docker restart cowrie`
+```
+mythic@mythic:~$ printf 'root:x:123456\n' > /tmp/userdb.txt
+mythic@mythic:~$ sudo docker cp /tmp/userdb.txt cowrie:/cowrie/cowrie-git/etc/userdb.txt
+Successfully copied 14B (transferred 2.05kB) to cowrie:/cowrie/cowrie-git/etc/userdb.txt
+mythic@mythic:~$ sudo docker restart cowrie
+cowrie
+mythic@mythic:~$
+```
+# 接続
+- `ssh -p 2222 root@localhost`
+```
+mythic@mythic:~$ ssh -p 2222 root@localhost
+The authenticity of host '[localhost]:2222 ([127.0.0.1]:2222)' can't be established.
+ED25519 key fingerprint is SHA256:quVyyqRMfZI21gN9XhOVbDKc8MBTwSQYsABpwOO/8u8.
+This key is not known by any other names.
+Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
+Warning: Permanently added '[localhost]:2222' (ED25519) to the list of known hosts.
+root@localhost's password: 
+
+The programs included with the Debian GNU/Linux system are free software;
+the exact distribution terms for each program are described in the
+individual files in /usr/share/doc/*/copyright.
+
+Debian GNU/Linux comes with ABSOLUTELY NO WARRANTY, to the extent
+permitted by applicable law.
+root@svr04:~#
+```
+# Scan
+```
+┌──(kali㉿kali)-[~]
+└─$ nmap -p 2222 -sCV 192.168.31.130
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-11-28 00:32 -0500
+Nmap scan report for 192.168.31.130
+Host is up (0.00045s latency).
+
+PORT     STATE SERVICE VERSION
+2222/tcp open  ssh     OpenSSH 9.2p1 Debian 2+deb12u3 (protocol 2.0)
+| ssh-hostkey: 
+|   2048 22:ca:ad:59:bd:1e:62:c9:01:1d:eb:52:aa:6c:67:24 (RSA)
+|   256 fd:9e:f4:63:df:fa:35:25:54:8b:75:be:cc:79:2f:0c (ECDSA)
+|_  256 79:de:1d:d6:50:13:d0:a5:8d:45:03:d7:a5:3d:e4:0c (ED25519)
+MAC Address: 00:0C:29:D6:0C:17 (VMware)
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 1.05 seconds
+                                                                                                       
+┌──(kali㉿kali)-[~]
+└─$ 
+```
 - `https://github.com/mushorg/snare`(HTTP)
